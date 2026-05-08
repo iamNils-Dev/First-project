@@ -1,0 +1,388 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+}
+
+:root {
+    --bg: #0d0d0d;
+    --s: #191919;
+    --s2: #212121;
+    --b: rgba(255, 255, 255, .08);
+    --bh: rgba(255, 255, 255, .15);
+    --t: #f0ede8;
+    --m: #666;
+    --d: #333;
+    --a: #c8f0a0;
+    --ad: #9ed470;
+    --r: 14px;
+    --rs: 9px;
+    --danger: #ff5252
+}
+
+body {
+    background: var(--bg);
+    color: var(--t);
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px 80px
+}
+
+.app {
+    width: 100%;
+    max-width: 400px
+}
+
+.header {
+    margin-bottom: 30px
+}
+
+.header-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px
+}
+
+.logo {
+    width: 34px;
+    height: 34px;
+    background: var(--a);
+    color: #0d0d0d;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 18px;
+    flex-shrink: 0
+}
+
+h1 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: -.5px
+}
+
+.badge {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--m);
+    background: var(--s2);
+    border: 1px solid var(--b);
+    padding: 3px 9px;
+    border-radius: 20px
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--m);
+    font-weight: 300;
+    padding-left: 44px
+}
+
+.stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--m);
+    font-weight: 500;
+    margin-bottom: 18px
+}
+
+.dot {
+    width: 3px;
+    height: 3px;
+    background: var(--d);
+    border-radius: 50%
+}
+
+.input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--s);
+    border: 1px solid var(--b);
+    border-radius: var(--r);
+    padding: 6px 6px 6px 16px;
+    margin-bottom: 14px;
+    transition: border-color .2s
+}
+
+.input-wrap:focus-within {
+    border-color: var(--bh)
+}
+
+#mainInput {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--t);
+    font-family: inherit;
+    font-size: 15px;
+    padding: 8px 0
+}
+
+#mainInput::placeholder {
+    color: var(--d)
+}
+
+#addBtn {
+    width: 38px;
+    height: 38px;
+    background: var(--a);
+    border: none;
+    border-radius: 9px;
+    color: #0d0d0d;
+    font-size: 22px;
+    font-weight: 300;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background .15s, transform .12s;
+    line-height: 1
+}
+
+#addBtn:hover {
+    background: var(--ad)
+}
+
+#addBtn:active {
+    transform: scale(.9)
+}
+
+ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px
+}
+
+li {
+    background: var(--s);
+    border: 1px solid var(--b);
+    border-radius: var(--r);
+    padding: 13px 12px 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s, opacity .2s;
+    animation: si .2s ease
+}
+
+li:hover {
+    background: var(--s2);
+    border-color: var(--bh)
+}
+
+@keyframes si {
+    from {
+        opacity: 0;
+        transform: translateY(8px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+.check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid var(--bh);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: transparent;
+    transition: all .2s
+}
+
+li.done .check {
+    background: var(--a);
+    border-color: var(--a);
+    color: #0d0d0d
+}
+
+.item-text {
+    flex: 1;
+    font-size: 15px;
+    color: var(--t);
+    transition: color .2s
+}
+
+li.done .item-text {
+    color: var(--d);
+    text-decoration: line-through;
+    text-decoration-color: #444
+}
+
+li.done {
+    opacity: .6
+}
+
+.del {
+    background: transparent;
+    border: none;
+    color: var(--d);
+    font-size: 15px;
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: color .15s, background .15s, opacity .15s
+}
+
+li:hover .del {
+    opacity: 1
+}
+
+.del:hover {
+    color: var(--danger);
+    background: rgba(255, 82, 82, .1)
+}
+
+#empty {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 52px 0;
+    gap: 6px;
+    color: var(--d);
+    text-align: center
+}
+
+#empty.show {
+    display: flex
+}
+
+#empty svg {
+    margin-bottom: 6px;
+    opacity: .35
+}
+
+#empty p {
+    font-size: 15px;
+    color: var(--m);
+    font-weight: 500
+}
+
+#empty span {
+    font-size: 13px
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 22px
+}
+
+.actions button {
+    flex: 1;
+    padding: 11px;
+    border-radius: var(--rs);
+    border: 1px solid var(--b);
+    background: var(--s);
+    color: var(--m);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: all .15s
+}
+
+.actions button:hover {
+    background: var(--s2);
+    color: var(--t);
+    border-color: var(--bh)
+}
+
+#clearAllBtn:hover {
+    background: rgba(255, 82, 82, .07);
+    color: var(--danger);
+    border-color: rgba(255, 82, 82, .25)
+}
+
+#confirmBar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 82, 82, .07);
+    border: 1px solid rgba(255, 82, 82, .2);
+    border-radius: var(--rs);
+    padding: 10px 14px;
+    margin-top: 8px;
+    animation: si .15s ease
+}
+
+#confirmBar.show {
+    display: flex
+}
+
+#confirmBar p {
+    font-size: 13px;
+    color: #ff8a80;
+    font-weight: 500
+}
+
+.cbtn {
+    display: flex;
+    gap: 8px
+}
+
+.cbtn button {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    flex: none !important;
+    width: auto !important
+}
+
+#confirmYes {
+    background: var(--danger);
+    color: #fff
+}
+
+#confirmNo {
+    background: var(--s2);
+    color: var(--m);
+    border: 1px solid var(--b) !important
+}
+
+::-webkit-scrollbar {
+    width: 4px
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--d);
+    border-radius: 2px
+}
